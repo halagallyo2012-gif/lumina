@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لومينا - التطبيق السحري</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e1e2f, #2a2a40);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+        }
+
+        .app-container {
+            width: 90%;
+            max-width: 400px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+
+        /* header */
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .title {
+            font-size: 48px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            color: #FFD700;
+            font-size: 18px;
+        }
+
+        .developer {
+            background: rgba(255, 215, 0, 0.2);
+            padding: 10px;
+            border-radius: 20px;
+            margin: 15px 0;
+            font-size: 16px;
+        }
+
+        .developer span {
+            color: #FFD700;
+            font-weight: bold;
+        }
+
+        /* شاشة العرض */
+        .screen {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 20px;
+            padding: 20px;
+            margin: 20px 0;
+            min-height: 150px;
+            border: 1px solid #FFD700;
+        }
+
+        #outputText {
+            font-size: 18px;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        /* الأزرار */
+        .buttons-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border: none;
+            border-radius: 15px;
+            padding: 15px;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 215, 0, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .special-btn {
+            grid-column: span 2;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: #333;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* رسائل التفعيل */
+        .active-message {
+            color: #FFD700;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- header -->
+        <div class="header">
+            <div class="title">لومينا</div>
+            <div class="subtitle">✨ ضياء لطريقك ✨</div>
+            
+            <div class="developer">
+                👩‍💻 من صنع <span>حلا احمد عبد الجليل</span> 🌟<br>
+                2026
+            </div>
+        </div>
+
+        <!-- شاشة العرض -->
+        <div class="screen">
+            <div id="outputText">
+                🌸 اهلاً بك في عالم لومينا السحري<br>
+                اختري زر وشوفي المفاجأة!
+            </div>
+        </div>
+
+        <!-- الأزرار السحرية -->
+        <div class="buttons-grid">
+            <button class="btn" onclick="showMessage('write')">
+                📝 كتابة
+            </button>
+            <button class="btn" onclick="showMessage('draw')">
+                🎨 رسم
+            </button>
+            <button class="btn" onclick="showMessage('translate')">
+                🌐 ترجمة
+            </button>
+            <button class="btn" onclick="showMessage('feel')">
+                💭 تحليل المشاعر
+            </button>
+            <button class="btn special-btn" onclick="showMessage('special')">
+                ✨ المفاجأة السحرية ✨
+            </button>
+        </div>
+
+        <!-- رسالة المبرجة -->
+        <div class="footer">
+            💛 لأنك تستحقين رفيق يضيء يومك
+        </div>
+    </div>
+
+    <script>
+        function showMessage(action) {
+            const outputDiv = document.getElementById('outputText');
+            
+            switch(action) {
+                case 'write':
+                    outputDiv.innerHTML = `
+                        📝 <strong>لومينا بتكتبلك:</strong><br>
+                        "مساء الخير يا قمر .. النهاردة يوم جميل!
+                        <br>محتاجة أكتبلك إيه؟"
+                    `;
+                    break;
+                    
+                case 'draw':
+                    outputDiv.innerHTML = `
+                        🎨 <strong>لومينا بترسملك:</strong><br>
+                        "رسمتلك غروب جميل 🌅
+                        <br>وفيه نسمة هوا بتداعب البحر 🎨"
+                    `;
+                    break;
+                    
+                case 'translate':
+                    outputDiv.innerHTML = `
+                        🌐 <strong>لومينا بتترجملك:</strong><br>
+                        "I love you" 💕<br>
+                        ➡️ "بحبك" بالعربي<br>
+                        ➡️ "Je t'aime" بالفرنساوي
+                    `;
+                    break;
+                    
+                case 'feel':
+                    outputDiv.innerHTML = `
+                        💭 <strong>لومينا بتحلل مشاعرك:</strong><br>
+                        "أنتي النهاردة مبسووووووووطة 😊<br>
+                        وده يخليني مبسوطة أنا كمان!"
+                    `;
+                    break;
+                    
+                case 'special':
+                    outputDiv.innerHTML = `
+                        ✨ <strong>المفاجأة السحرية:</strong><br>
+                        <br>
+                        🌸 أنا لومينا 🌸<br>
+                        <br>
+                        👩‍💻 صانعتك: <strong>حلا احمد عبد الجليل</strong><br>
+                        📅 2026<br>
+                        <br>
+                        💌 رسالة من المبرجة:<br>
+                        "عملتك بحب عشان تكوني رفيقة كل بنت<br>
+                        وكل واحد محتاج حد يضيء له الطريق"<br>
+                        <br>
+                        ⭐ لومينا .. تضيء لك الحياة ⭐
+                    `;
+                    break;
+                    
+                default:
+                    outputDiv.innerHTML = "لومينا في انتظارك دايماً 🌸";
+            }
+            
+            // إضافة تأثير صوتي (محاكاة)
+            console.log("✨ لومينا شغالة!");
+        }
+
+        // رسالة ترحيب عند تحميل الصفحة
+        window.onload = function() {
+            console.log("✨ لومينا جاهزة!");
+            console.log("👩‍💻 من صنع حلا احمد عبد الجليل - 2026");
+            console.log("🌸 اضغطي على الأزرار وشوفي السحر");
+        }
+    </script>
+</body>
+</html>
